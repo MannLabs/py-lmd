@@ -385,7 +385,7 @@ class SegmentationLoader:
             self.log("No path optimization used")
             optimized_idx = list(range(len(center_array)))
         # order list of shapes by the optimized index array
-        polygons = [x for _, x in sorted(zip(optimized_idx, polygons))]
+        polygons = [polygons[i] for i in optimized_idx]
 
         # Plot coordinates if in debug mode
         if self.verbose:
